@@ -23,19 +23,19 @@
                     <div class="modal-body">
                         <form action="/add_stock" method="post">
                             <div class="mb-3">
-                                <label for="exampleInputEmail1" class="form-label">Product ID</label>
-                                <input type="number" class="form-control" id="exampleInputEmail1"
-                                    aria-describedby="emailHelp" name="p_id">
+                                <select class="form-select" aria-label="Default select example">
+                                    <option selected>Select Product</option>
+                                    {% for product in products_data %}
+                                    <option value="{{ product[0] }}"> {{ product[1] }} </option>
+                                    {% endfor %}
+                                </select>
                                
                             </div>
                             <div class="mb-3">
                                 <label for="exampleInputPassword1" class="form-label">Stock Quantity</label>
                                 <input type="number" class="form-control" id="exampleInputPassword1" name="st_quantity">
                             </div>
-                            <div class="mb-3">
-                                <label for="exampleInputPassword1" class="form-label">Stock Date</label>
-                                <input type="datetime" class="form-control" id="exampleInputPassword1" name="st_date">
-                            </div>
+                            
 
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

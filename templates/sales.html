@@ -3,11 +3,11 @@
 {% block content %}
 <div>
 
-<p>This is Sales page</p>
+    <p>This is Sales page</p>
 
-<div>
+    <div>
 
-<!-- Button trigger modal -->
+        <!-- Button trigger modal -->
         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
             Add Sales
         </button>
@@ -23,19 +23,18 @@
                     <div class="modal-body">
                         <form action="/add_sale" method="post">
                             <div class="mb-3">
-                                <label for="exampleInputEmail1" class="form-label">Product ID</label>
-                                <input type="number" class="form-control" id="exampleInputEmail1"
-                                    aria-describedby="emailHelp" name="p_id">
-                               
+                                <select class="form-select" aria-label="Default select example">
+                                    <option selected>Select Product</option>
+                                    {% for product in products_data %}
+                                    <option value="{{ product[0] }}"> {{ product[1] }} </option>
+                                    {% endfor %}
+                                </select>
                             </div>
                             <div class="mb-3">
                                 <label for="exampleInputPassword1" class="form-label">Sale Quantity</label>
                                 <input type="number" class="form-control" id="exampleInputPassword1" name="s_quantity">
                             </div>
-                            <div class="mb-3">
-                                <label for="exampleInputPassword1" class="form-label">Sale Date</label>
-                                <input type="datetime" class="form-control" id="exampleInputPassword1" name="s_date">
-                            </div>
+
 
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -52,40 +51,40 @@
 
 
 
-</div>
+        </div>
 
 
 
 
 
-<div>
-        <table id="example" class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Sale ID</th>
-                    <th>Product ID</th>
-                    <th>Quantity</th>
-                    <th>Date</th>
-                    
-                </tr>
-            </thead>
-            <tbody>
-                {% for sale in sales_data %}
-                <tr>
-                    <td> {{  sale[0]  }}</td>
-                    <td> {{  sale[1]  }}</td>
-                    <td> {{  sale[2]  }}</td>
-                    <td> {{  sale[3]  }} </td>
-                 
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div>
+            <table id="example" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Sale ID</th>
+                        <th>Product ID</th>
+                        <th>Quantity</th>
+                        <th>Date</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sale in sales_data %}
+                    <tr>
+                        <td> {{ sale[0] }}</td>
+                        <td> {{ sale[1] }}</td>
+                        <td> {{ sale[2] }}</td>
+                        <td> {{ sale[3] }} </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
 
     </div>
 
 
-</div>
-
-
-{% endblock %}
+    {% endblock %}
