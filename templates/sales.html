@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %} Sales {% endblock %}
+{% block content %}
+<div>
+
+<p>This is Sales page</p>
+
+<div>
+
+<!-- Button trigger modal -->
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            Add Sales
+        </button>
+
+        <!-- Modal -->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Adding Sales</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form action="/add_sale" method="post">
+                            <div class="mb-3">
+                                <label for="exampleInputEmail1" class="form-label">Product ID</label>
+                                <input type="number" class="form-control" id="exampleInputEmail1"
+                                    aria-describedby="emailHelp" name="p_id">
+                               
+                            </div>
+                            <div class="mb-3">
+                                <label for="exampleInputPassword1" class="form-label">Sale Quantity</label>
+                                <input type="number" class="form-control" id="exampleInputPassword1" name="s_quantity">
+                            </div>
+                            <div class="mb-3">
+                                <label for="exampleInputPassword1" class="form-label">Sale Date</label>
+                                <input type="datetime" class="form-control" id="exampleInputPassword1" name="s_date">
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="submit" class="btn btn-primary">Add sale</button>
+                            </div>
+
+                        </form>
+
+
+                    </div>
+
+                </div>
+            </div>
+
+
+
+</div>
+
+
+
+
+
+<div>
+        <table id="example" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Sale ID</th>
+                    <th>Product ID</th>
+                    <th>Quantity</th>
+                    <th>Date</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                {% for sale in sales_data %}
+                <tr>
+                    <td> {{  sale[0]  }}</td>
+                    <td> {{  sale[1]  }}</td>
+                    <td> {{  sale[2]  }}</td>
+                    <td> {{  sale[3]  }} </td>
+                 
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

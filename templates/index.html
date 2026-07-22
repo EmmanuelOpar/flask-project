@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %} Home {% endblock %}
+{% block content %}
+<div>
+
+    <p>This is Home page</p>
+
+    {{ value }}
+
+    {{ a }}
+
+    {{ b }}
+
+    {{ numbers }}
+
+    {% for i in numbers %}
+    {%if i%2 == 0 %}
+    <h1> {{ i }}</h1>
+    {% endif %}
+    {% endfor %}
+
+
+
+</div>
+{% endblock %}
