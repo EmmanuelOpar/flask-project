@@ -1,7 +1,7 @@
 from flask import Flask,render_template,request,redirect,url_for,flash 
 
 
-from database import get_products,get_sales,get_stock,insert_products,insert_sales,insert_stock,check_available_stock,sales_per_product,sales_per_day,profit_per_product,profit_per_day
+from database import get_products,get_sales,get_stock,insert_products,insert_sales,insert_stock,check_available_stock,sales_per_product,sales_per_day,profit_per_product,profit_per_day,check_user_exist,insert_user
 
 #Flask instance
 app = Flask(__name__)
@@ -86,14 +86,14 @@ def dashboard():
     profit_day     = profit_per_day()
 
 
-    product_names  = [i [0] for i in sales_product]
-    s_product      = [i [1] for i in sales_product]
-    p_profit       = [i [1] for i in profit_product]
+    product_names  = [i[0] for i in sales_product]
+    s_product      = [float(i [1])for i in sales_product]
+    p_profit       = [float(i [1]) for i in profit_product]
 
 
-    dates          =[i [0] for i in sales_day]
-    dates_sales    =[i [1] for i in sales_day]
-    dates_profit   =[i [1] for i in profit_day]
+    dates          =[str(i [0]) for i in sales_day]
+    dates_sales    =[float(i [1]) for i in sales_day]
+    dates_profit   =[float(i [1])for i in profit_day]
 
 
 
@@ -105,9 +105,25 @@ def dashboard():
 
 
 
-@app.route("/register")
+@app.route("/register",methods=['GET','POST'])
 def register():
+    if request.method == 'POST':
+        full_name = request.form['name']
+        eamil = request.form['email']
+        phone_number = request.form['phone']
+        password = request.form['password']
+
+        existing_user = check_user_exists (email)
+
     return render_template('register.html')
+
+
+
+
+
+
+
+
 
 @app.route("/login")
 def login():

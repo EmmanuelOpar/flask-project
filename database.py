@@ -168,3 +168,13 @@ def check_available_stock(pid):
     total_sold = cur.fetchone()[0] or 0
 
     return total_stock - total_sold
+
+
+def insert_user (user_details):
+    cur.execute("insert into users(full_name,email,phone_number,password)values(%s,%s,%s,%s)",user_details)
+    conn.commit()
+
+def check_user_exist (email):
+     cur.execute("select * from users where email = %s ",(email,))    
+     user = cur.fetchone()
+     return user

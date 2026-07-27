@@ -3,36 +3,51 @@
 {% block content %}
 <div>
 
-<p>This is Dashboard page</p>
-
-<h3>Sales per Products</h3>
-{% for sale in s_product %}
-<p>{{ sale }} </p>
-{% endfor %}
-
-
-<h3>Sales per Day</h3>
-{% for sale in dates_sales %}
-<p>{{ sale }} </p>
-{% endfor %}
-
-
-<h3>profit per Products</h3>
-{% for profit in p_profit %}
-<p>{{ profit }} </p>
-{% endfor %}
+    <p>This is the dashboard page</p>
+<p>Here is where you are presented with a simple description of how the buisness is going .</p>
 
 
 
-<h3>profit per day</h3>
-{% for profit in dates_profit %}
-<p>{{ profit }} </p>
-{% endfor %}
+    <div>
+        <div>
+            <canvas id="line-chart" width="800" height="450"></canvas>
+        </div>
+        <div>
+            <canvas id="bar-chart-grouped" width="800" height="450"></canvas>
+        </div>
+    </div>
 
 
 
 
 
+</div>
+<script>
+
+    new Chart(document.getElementById("line-chart"), {
+        type: 'line',
+        data: {
+            labels: {{ dates | safe}},
+            datasets: [{
+                data: {{dates_sales | safe}} ,
+                label: "Sales",
+                borderColor: "#3e95cd",
+                fill: false
+            }, {
+                data: {{ dates_profit | safe}} ,
+                label: "Profit",
+                borderColor: "#8e5ea2",
+                fill: false
+            },
+            ]
+        },
+        options: {
+            title: {
+                display: true,
+                text: 'Sale and profit per day (in ksh)'
+            }
+        }
+    });
 
 
 
@@ -40,5 +55,53 @@
 
 
 
-</div>   
+
+    new Chart(document.getElementById("bar-chart-grouped"), {
+        type: 'bar',
+        data: {
+            labels:{{ product_names | safe}} ,
+            datasets: [
+                {
+                    label: "Sales",
+                    backgroundColor: "#3e95cd",
+                    data: {{ s_product | safe }}
+                }, {
+                    label: "Profit",
+                    backgroundColor: "#8e5ea2",
+                    data: {{ p_profit | safe}}
+                }
+            ]
+        },
+        options: {
+            title: {
+                display: true,
+                text: 'Population growth (millions)'
+            }
+        }
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
 {% endblock %}
