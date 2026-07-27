@@ -23,7 +23,7 @@
                     <div class="modal-body">
                         <form action="/add_stock" method="post">
                             <div class="mb-3">
-                                <select class="form-select" aria-label="Default select example">
+                                <select name="p_id"class="form-select" aria-label="Default select example">
                                     <option selected>Select Product</option>
                                     {% for product in products_data %}
                                     <option value="{{ product[0] }}"> {{ product[1] }} </option>

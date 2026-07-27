@@ -5,6 +5,40 @@
 
 <p>This is Dashboard page</p>
 
+<h3>Sales per Products</h3>
+{% for sale in s_product %}
+<p>{{ sale }} </p>
+{% endfor %}
 
-</div>       
+
+<h3>Sales per Day</h3>
+{% for sale in dates_sales %}
+<p>{{ sale }} </p>
+{% endfor %}
+
+
+<h3>profit per Products</h3>
+{% for profit in p_profit %}
+<p>{{ profit }} </p>
+{% endfor %}
+
+
+
+<h3>profit per day</h3>
+{% for profit in dates_profit %}
+<p>{{ profit }} </p>
+{% endfor %}
+
+
+
+
+
+
+
+
+
+
+
+
+</div>   
 {% endblock %}

@@ -1,11 +1,12 @@
-from flask import Flask,render_template,request,redirect,url_for
+from flask import Flask,render_template,request,redirect,url_for,flash 
 
 
-from database import get_products,get_sales,get_stock,insert_products,insert_sales,insert_stock
+from database import get_products,get_sales,get_stock,insert_products,insert_sales,insert_stock,check_available_stock,sales_per_product,sales_per_day,profit_per_product,profit_per_day
 
 #Flask instance
 app = Flask(__name__)
 
+app.secret_key = 'fwueuh2urh28r32r28ru8hwbdvbdjndekvnj'
 @app.route('/')
 def home():
     x = 5
@@ -30,7 +31,7 @@ def add_product():
 
         new_product = (product_name,buying_price,selling_price)
         insert_products(new_product)
-        print("Product added successfully")
+        flash("Product added successfully",'success')
     return redirect(url_for('products'))
 
 @app.route("/sales")
@@ -42,13 +43,19 @@ def sales():
 @app.route('/add_sale',methods=['GET','POST'])
 def add_sale():
     if request.method == 'POST':
-        product_id    = request.form['p_id']
-        sale_quantity = request.form['s_quantity']
+        print(request.form)
+        pid          = request.form['p_id']
+        s_quantity     = request.form['s_quantity']
         
+        available_stock = check_available_stock(pid)
 
-        new_sale = (product_id,sale_quantity)
-        insert_sales(new_sale)
-        print("Sale added successfully")
+    if float(s_quantity) > available_stock:
+         flash("insufficient stock",'danger')
+         return redirect(url_for('sales'))
+
+    new_sale = (pid,s_quantity)
+    insert_sales(new_sale)
+    flash("Sale added successfully",'success')
     return redirect(url_for('sales'))
 
 @app.route("/stocks")
@@ -60,19 +67,43 @@ def stocks():
 @app.route('/add_stock',methods=['GET','POST'])
 def add_stock():
     if request.method == 'POST':
-        product_id     = request.form['p_id']
-        stock_quantity = request.form['st_quantity']
+        pid     = request.form['p_id']
+        st_quantity = request.form['st_quantity']
      
 
-        new_stock = (product_id,stock_quantity)
+        new_stock = (pid,st_quantity)
         insert_stock(new_stock)
-        print("Stock added successfully")
+        flash("Stock added successfully",'success')
     return redirect(url_for('stocks'))
 
 
 @app.route("/dashboard")
 def dashboard():
-    return render_template('dashboard.html')
+    sales_product = sales_per_product()
+    sales_day     = sales_per_day()
+
+    profit_product = profit_per_product()
+    profit_day     = profit_per_day()
+
+
+    product_names  = [i [0] for i in sales_product]
+    s_product      = [i [1] for i in sales_product]
+    p_profit       = [i [1] for i in profit_product]
+
+
+    dates          =[i [0] for i in sales_day]
+    dates_sales    =[i [1] for i in sales_day]
+    dates_profit   =[i [1] for i in profit_day]
+
+
+
+
+    return render_template('dashboard.html',
+            product_names = product_names,s_product=s_product,p_profit=p_profit,
+            dates = dates, dates_sales=dates_sales, dates_profit=dates_profit)
+
+
+
 
 @app.route("/register")
 def register():

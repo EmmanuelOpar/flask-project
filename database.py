@@ -49,7 +49,7 @@ def insert_products(product_values):
 #print(cur.fetchall())
 
 def insert_sales(sales_value):
-    cur.execute("insert into sales(pid, quantity)values(%s,%s)",sales_value)
+    cur.execute("insert into sales(pid, s_quantity)values(%s,%s)",sales_value)
     conn.commit()
 
 #sales1 = (1,5,"7/10/2026")
@@ -158,3 +158,13 @@ def insert_stock(stock_value):
 #identity = phone
   
 #state = brand
+
+
+def check_available_stock(pid):
+    cur.execute("select sum(stock_quantity) from stock where pid = %s",(pid,))
+    total_stock = cur.fetchone()[0] or 0
+
+    cur.execute("select sum(quantity)from sales where pid = %s",(pid,))
+    total_sold = cur.fetchone()[0] or 0
+
+    return total_stock - total_sold
