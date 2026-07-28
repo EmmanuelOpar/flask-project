@@ -1,12 +1,23 @@
-from flask import Flask,render_template,request,redirect,url_for,flash 
+from flask import Flask,render_template,request,redirect,url_for,flash,session
 
 
 from database import get_products,get_sales,get_stock,insert_products,insert_sales,insert_stock,check_available_stock,sales_per_product,sales_per_day,profit_per_product,profit_per_day,check_user_exist,insert_user
+from flask_bcrypt import Bcrypt
+
+
+
 
 #Flask instance
 app = Flask(__name__)
 
+
+#Bcrypt instance
+bcrypt = Bcrypt(app)
+
 app.secret_key = 'fwueuh2urh28r32r28ru8hwbdvbdjndekvnj'
+
+
+
 @app.route('/')
 def home():
     x = 5
@@ -108,27 +119,57 @@ def dashboard():
 @app.route("/register",methods=['GET','POST'])
 def register():
     if request.method == 'POST':
-        full_name = request.form['name']
-        eamil = request.form['email']
-        phone_number = request.form['phone']
+        full_name      = request.form['name']
+        email          = request.form['email']
+        phone_number   = request.form['phone']
+        password       = request.form['password']
+
+        existing_user  = check_user_exist (email)
+        if not existing_user:
+           hashed_password = bcrypt.generate_password_hash(password).decode('utf-8')
+           new_user = (full_name,email,phone_number,hashed_password)
+           insert_user(new_user)
+           flash("User registered successfully",'success')
+           return redirect(url_for('login'))
+        else:
+          flash("User with this email already exists,login instead",'danger')    
+
+    return render_template ('register.html')
+
+
+
+
+
+
+   
+
+
+
+
+
+
+
+
+
+@app.route("/login",methods=['GET','POST'])
+def login():
+    if request.method == 'POST':
+        email = request.form['email']
         password = request.form['password']
 
-        existing_user = check_user_exists (email)
 
-    return render_template('register.html')
+        existing_user = check_user_exist(email)
 
-
-
-
-
-
-
-
-
-@app.route("/login")
-def login():
+        if existing_user:
+            if bcrypt.check_password_hash(existing_user[-1],password):
+                session['email']= email
+                flash("Login successful",'success')
+                return redirect(url_for('dashboard'))
+            else:
+                flash('Incorrect password','danger')
+        else:
+            flash('User not registered','danger')
     return render_template('login.html')
-
 
 
 

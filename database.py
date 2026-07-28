@@ -178,3 +178,8 @@ def check_user_exist (email):
      cur.execute("select * from users where email = %s ",(email,))    
      user = cur.fetchone()
      return user
+
+
+
+#user = check_user_exist ('patrickjane@gmail.com')
+#print(user)
