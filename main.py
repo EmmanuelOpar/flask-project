@@ -1,9 +1,7 @@
 from flask import Flask,render_template,request,redirect,url_for,flash,session
-
-
 from database import get_products,get_sales,get_stock,insert_products,insert_sales,insert_stock,check_available_stock,sales_per_product,sales_per_day,profit_per_product,profit_per_day,check_user_exist,insert_user
 from flask_bcrypt import Bcrypt
-
+from functools import wraps
 
 
 
@@ -20,14 +18,23 @@ app.secret_key = 'fwueuh2urh28r32r28ru8hwbdvbdjndekvnj'
 
 @app.route('/')
 def home():
-    x = 5
-    name = "Alice"
-    food = "Pizza"
-    numbers = [1,2,3,4,5,6,7,8]
-    return render_template('index.html',value = x,a = name,b = food,numbers = numbers) 
+    return render_template('index.html')
+
+def login_required(f):
+    @wraps(f)
+    def protected(*args,**kwargs):
+        if 'email' not in session:
+            return redirect(url_for('login'))
+        return f(*args,**kwargs)
+    return protected
+
+
+
+
 
 
 @app.route("/products")
+@login_required
 def products():
     products_data = get_products()
     return render_template('products.html',products_data=products_data) 
@@ -46,6 +53,7 @@ def add_product():
     return redirect(url_for('products'))
 
 @app.route("/sales")
+@login_required
 def sales():
     sales_data = get_sales()
     products_data = get_products()
@@ -70,6 +78,7 @@ def add_sale():
     return redirect(url_for('sales'))
 
 @app.route("/stocks")
+@login_required
 def stocks():
     stock_data = get_stock()
     products_data = get_products()
@@ -89,6 +98,7 @@ def add_stock():
 
 
 @app.route("/dashboard")
+@login_required
 def dashboard():
     sales_product = sales_per_product()
     sales_day     = sales_per_day()
@@ -170,6 +180,14 @@ def login():
         else:
             flash('User not registered','danger')
     return render_template('login.html')
+
+
+
+@app.route("/logout")
+def logout():
+    session.pop('email',None)
+    flash("Logged out successfully",'success')
+    return redirect(url_for('login'))
 
 
 
